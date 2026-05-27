@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R1 Hub</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div class="hdr">
+  <div class="logo">R1</div>
+  <div style="flex:1;min-width:0">
+    <div style="font-size:13px;font-weight:700">R1 Hub</div>
+    <div class="hdr-sub" id="hdr-sub">Grand Hyatt SP</div>
+  </div>
+  <button class="small-btn" id="btn-trocar" style="display:none">Trocar</button>
+</div>
+
+<!-- LOGIN -->
+<div class="screen active" id="s-login">
+  <div style="font-size:40px;margin-bottom:6px">🏨</div>
+  <div style="font-size:16px;font-weight:700;margin-bottom:4px">Quem está usando?</div>
+  <div style="font-size:12px;color:var(--text3);margin-bottom:12px">Cada perfil tem seus próprios templates</div>
+  <button class="user-btn" data-user="julia"><span style="font-size:22px">👩</span>Julia</button>
+  <button class="user-btn" data-user="eduardo"><span style="font-size:22px">👨</span>Eduardo</button>
+  <button class="user-btn" data-user="joao"><span style="font-size:22px">👨</span>João</button>
+</div>
+
+<!-- MAIN -->
+<div class="screen" id="s-main">
+  <div style="flex:1;display:flex;flex-direction:column;overflow:hidden">
+    <div class="srch-wrap">
+      <span class="si">🔍</span>
+      <input class="srch" id="srch" placeholder="Buscar templates...">
+    </div>
+    <div class="cats" id="cats"></div>
+    <div class="list" id="list"></div>
+    <div class="list-foot">
+      <button class="btn-new" id="btn-new-tmpl">+ Criar novo template</button>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL -->
+<div class="screen" id="s-detail">
+  <div class="panel-head">
+    <button class="back" id="btn-detail-back">← Voltar</button>
+    <div class="panel-title" id="d-title"></div>
+    <button class="back" id="btn-detail-edit" style="color:var(--gold2);border-color:var(--goldborder)">✏️</button>
+  </div>
+  <div class="panel-body"><div class="content-box" id="d-content"></div></div>
+  <div class="panel-foot">
+    <button class="btn-gold" id="insert-btn">✉️ Inserir no e-mail</button>
+    <button class="btn-sec" id="copy-btn">📋 Copiar</button>
+  </div>
+</div>
+
+<!-- EDITOR -->
+<div class="screen" id="s-editor">
+  <div class="panel-head">
+    <button class="back" id="btn-editor-back">← Voltar</button>
+    <div class="panel-title" id="ed-title">Novo Template</div>
+  </div>
+  <div class="editor-body">
+    <div class="frow">
+      <div>
+        <label class="fl">Título *</label>
+        <input class="fi" id="f-title" placeholder="Ex: Primeira proposta" maxlength="80">
+      </div>
+      <div>
+        <label class="fl">Categoria *</label>
+        <select class="fsel" id="f-cat">
+          <option value="">Selecione...</option>
+          <option value="cliente">📧 Para o cliente</option>
+          <option value="interno">🔒 Internos</option>
+          <option value="followup">🔄 Follow-up</option>
+          <option value="posvenda">🤝 Pós-venda</option>
+          <option value="outros">📌 Outros</option>
+        </select>
+      </div>
+    </div>
+    <div class="frow">
+      <div>
+        <label class="fl">Ícone</label>
+        <input class="fi" id="f-icon" placeholder="📧" maxlength="4">
+      </div>
+      <div>
+        <label class="fl">Tags (vírgula)</label>
+        <input class="fi" id="f-tags" placeholder="proposta, cliente">
+      </div>
+    </div>
+    <div>
+      <label class="fl">Conteúdo *</label>
+      <textarea class="fta" id="f-body" placeholder="Use [NOME DO CLIENTE], [DATA], [NOME DO EVENTO] para campos variáveis."></textarea>
+    </div>
+  </div>
+  <div class="edit-foot">
+    <button class="btn-del" id="btn-del" style="display:none">🗑</button>
+    <button class="btn-can" id="btn-editor-cancel">Cancelar</button>
+    <button class="btn-save" id="btn-save">💾 Salvar</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
